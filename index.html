@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <title>Frontend Mentor | Article preview component</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body{
+        background-color: hsl(210, 46%, 95%);
+        font-family: "Manrope", serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .card{
+        background-color: white;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        border-radius: 16px;
+        max-width: 850px;
+      }
+
+      .drawers{
+        width: 100%;
+        height: 200px;
+        display: block;
+        object-fit: cover;
+      }
+      .user-content{
+        padding: 10px;
+      }
+
+      .subtitle-1{
+        font-size: 24px;
+        color: hsl(217, 19%, 35%);
+        font-family: 700;
+        margin-bottom: 10px;
+      }
+
+      .subtitle-2{
+        font-size: 18px;
+        font-weight: 600;
+        color: hsl(214, 17%, 51%);
+        margin-bottom: 20px;
+      }
+
+      .avatar-detail{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        position: relative;
+      }
+
+      .avatar{
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+      }
+
+      .user-info{
+        flex: 1;
+      }
+
+      .name{
+        display: block;
+        color: hsl(217, 19%, 35%);
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 7px;
+      }
+
+      .date{
+        font-size: 16px;
+        color: hsl(212, 23%, 69%);
+        font-weight: 600;
+      }
+
+      .button{
+        border-radius: 50%;
+        border: none;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+      }
+
+      .button.active {
+        background-color: hsl(214, 17%, 51%);
+      }
+
+      .button.active img {
+        filter: brightness(0) invert(1);
+      }
+
+      .button img {
+        width: 15px;
+        height: 13px;
+      }
+
+      .share-popup{
+        position: absolute;
+        bottom: -80px;
+        left: 0;
+        right: 0;
+        background-color: hsl(217, 19%, 35%);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 0 0 10px 10px;
+        transform: translateY(100%);
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 5;
+        padding: 22px 32px;
+      }
+      .share-popup.active{
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .share-popup span {
+        color: hsl(212, 23%, 69%);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-right: 20px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex: 1;
+      }
+
+      .social-icons img {
+        width: 20px;
+        height: 20px;
+      }
+
+      .share-popup .button {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .card{
+          display: flex;
+        }
+
+        .drawers{
+          width: 300px;
+          height: auto;
+          flex-shrink: 0;
+        }
+
+        .user-content {
+          padding: 32px 40px;
+        }
+
+        .subtitle-1 {
+          font-size: 24px;
+          margin-bottom: 20px;
+        }
+
+        .share-popup {
+          bottom: 55px;
+          right: -105px;
+          left: auto;
+          width: auto;
+          border-radius: 10px;
+          padding: 15px 35px;
+          transform: translateY(10px);
+          opacity: 0;
+          transition: all 0.3s ease;
+        }
+
+        .share-popup::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 0;
+          height: 0;
+          border-left: 10px solid transparent;
+          border-right: 10px solid transparent;
+          border-top: 10px solid hsl(217, 19%, 35%);
+        }
+
+        .share-popup.active {
+          transform: translateY(0);
+          opacity: 1;
+        }
+
+      }
+
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+        margin-top: 10px;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+      <div class="card">
+        <img src="./images/drawers.jpg" alt="drawers" class="drawers">
+        <div class="user-content">
+          <section class="subtitle-content">
+            <h1 class="subtitle-1">Shift the overall look and feel by adding these wonderful touches to
+      furniture in your home</h1>
+      <p class="subtitle-2">Ever been in a room and felt like something was
+      missing? Perhaps it felt slightly bare and uninviting. I've got some simple
+      tips to help you make any room feel complete.</p>
+          </section>
+          <section class="avatar-detail">
+            <img src="./images//avatar-michelle.jpg" alt="avatar" class="avatar">
+            <div class="user-info">
+              <span class="name">Michelle Appleton</span>
+              <span class="date">28 Jun 2020</span>
+            </div>
+              <button class="button" id="shareButton">
+                <img src="./images/icon-share.svg" alt="share icon">
+              </button>
+
+              <div class="share-popup" id="sharePopup">
+                <span>Share</span>
+                <div class="social-icons">
+                  <a href="#"><img src="./images/icon-facebook.svg" alt="Facebook"></a>
+                  <a href="#"><img src="./images/icon-twitter.svg" alt="Facebook"></a>
+                  <a href="#"><img src="./images/icon-pinterest.svg" alt="Facebook"></a>
+                </div>
+              </div>
+
+          </section>
+        </div>
+      </div>
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Ka Fong Leong</a>.
+    </div>
+
+    <script>
+      const shareButton = document.getElementById('shareButton')
+      const sharePopup = document.getElementById('sharePopup')
+
+      shareButton.addEventListener('click', (e) => {
+        shareButton.classList.toggle('active')
+
+        sharePopup.classList.toggle('active')
+      })
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.avatar-detail') && sharePopup.classList.contains('active')) {
+          sharePopup.classList.remove('active');
+          shareButton.classList.remove('active');
+        }
+      })
+
+    </script>
+  </body>
+</html>
